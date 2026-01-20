@@ -16,11 +16,14 @@ module.enable = function(self)
   TargetFrame.StatusTexts = CreateFrame("Frame", nil, TargetFrame)
   TargetFrame.StatusTexts:SetAllPoints(TargetFrame)
 
+  PlayerFrameHealthBar.TextString:SetPoint("TOPLEFT", PlayerFrameHealthBar, 3, 10)
+  PlayerFrameManaBar.TextString:SetPoint("TOPLEFT", PlayerFrameManaBar, 3, 10)
+
   TargetFrameHealthBar.TextString = TargetFrame.StatusTexts:CreateFontString("TargetFrameHealthBarText", "OVERLAY")
-  TargetFrameHealthBar.TextString:SetPoint("TOP", TargetFrameHealthBar, "BOTTOM", -2, 23)
+  TargetFrameHealthBar.TextString:SetPoint("TOPLEFT", TargetFrameHealthBar, "BOTTOM", -61, 22)
 
   TargetFrameManaBar.TextString = TargetFrame.StatusTexts:CreateFontString("TargetFrameManaBarText", "OVERLAY")
-  TargetFrameManaBar.TextString:SetPoint("TOP", TargetFrameManaBar, "BOTTOM", -2, 22)
+  TargetFrameManaBar.TextString:SetPoint("TOPLEFT", TargetFrameManaBar, "BOTTOM", -61, 22)
 
   PetFrameHealthBar.TextString:SetPoint("CENTER", PetFrameHealthBar, "CENTER", -2, 0)
   PetFrameManaBar.TextString:SetPoint("CENTER", PetFrameManaBar, "CENTER", -2, -2)
@@ -29,6 +32,7 @@ module.enable = function(self)
     frame.TextString:SetFontObject("GameFontWhite")
     frame.TextString:SetFont(STANDARD_TEXT_FONT, 10, "OUTLINE")
     frame.TextString:SetHeight(32)
+    frame.TextString:SetJustifyH("LEFT")
   end
 
   for _, frame in pairs( { PetFrameHealthBar, PetFrameManaBar }) do
@@ -65,7 +69,9 @@ module.enable = function(self)
       if cur == percent and strfind(sb:GetName(), "Health") then
         string:SetText(percent .. "%")
       elseif sb:GetName() == "TargetFrameHealthBar" and cur < max then
-        string:SetText(Abbreviate(cur) .. " - " .. percent .. "%")
+        string:SetText(Abbreviate(cur))
+      elseif sb:GetName() == "PlayerFrameManaBar" and cur < max then
+        string:SetText(percent .. "%")
       else
         string:SetText(Abbreviate(cur))
       end
